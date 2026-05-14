@@ -128,27 +128,52 @@ export default function PitchDeck({ brand, logoUrl, markUrl, onRestart }: PitchD
       {/* Slide 3 - Learning */}
       <Slide>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-center max-w-6xl w-full">
-          <div className="relative aspect-square flex items-center justify-center bg-[#111] border border-border rounded-sm">
-             <div className="w-64 h-64 border border-white/5 rounded-full relative">
+          <div className="relative aspect-square flex flex-col items-center justify-center bg-[#111] border border-border rounded-sm overflow-hidden p-8">
+             <div className="w-full space-y-3 font-mono text-[9px] uppercase tracking-wider text-gold/60">
+                <motion.div 
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ repeat: Infinity, duration: 3, repeatDelay: 1 }}
+                  className="flex justify-between border-b border-gold/10 pb-1"
+                >
+                  <span>event.stream</span>
+                  <span className="text-white">brand.updated</span>
+                </motion.div>
+                <motion.div 
+                   initial={{ x: -20, opacity: 0 }}
+                   animate={{ x: 0, opacity: 1 }}
+                   transition={{ repeat: Infinity, duration: 3, delay: 1, repeatDelay: 1 }}
+                  className="flex justify-between border-b border-gold/10 pb-1"
+                >
+                  <span>event.stream</span>
+                  <span className="text-white">content.generated</span>
+                </motion.div>
+                <motion.div 
+                   initial={{ x: -20, opacity: 0 }}
+                   animate={{ x: 0, opacity: 1 }}
+                   transition={{ repeat: Infinity, duration: 3, delay: 2, repeatDelay: 1 }}
+                  className="flex justify-between border-b border-gold/10 pb-1"
+                >
+                  <span>event.stream</span>
+                  <span className="text-white">policy.learned</span>
+                </motion.div>
+             </div>
+             
+             <div className="mt-12 w-48 h-48 border border-white/5 rounded-full relative flex items-center justify-center">
                 <motion.div 
                   animate={{ rotate: 360 }}
                   transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
-                  className="absolute top-1/2 left-1/2 -ml-2 -mt-2 w-4 h-4 bg-gold rounded-full"
-                  style={{ transformOrigin: "0% 0%", transform: "translate(128px, 0)" }}
+                  className="absolute inset-0 border border-gold/20 rounded-full border-dashed"
                 />
-                 <motion.div 
-                  animate={{ rotate: -360 }}
-                  transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-                  className="absolute top-1/2 left-1/2 -ml-1 -mt-1 w-2 h-2 bg-white/40 rounded-full"
-                  style={{ transformOrigin: "0% 0%", transform: "translate(80px, 0)" }}
-                />
+                <div className="w-12 h-12 bg-gold/10 rounded-full blur-xl animate-pulse" />
+                <div className="w-2 h-2 bg-gold rounded-full" />
              </div>
           </div>
           <div className="space-y-8">
             <span className="text-[10px] tracking-[0.4em] uppercase text-gold">Layer 03 // Learning</span>
             <h2 className="text-5xl font-serif leading-tight">The real pitch: <br />"the data moat builds itself."</h2>
             <p className="text-muted text-lg leading-relaxed font-light">
-              Every transaction is a data point. Every failure is a training set. The system gets smarter while the competition sleeps.
+              Every interaction is a telemetry event. The system doesn't just execute; it observes, adapts, and hardens your competitive advantage with every cycle.
             </p>
           </div>
         </div>
