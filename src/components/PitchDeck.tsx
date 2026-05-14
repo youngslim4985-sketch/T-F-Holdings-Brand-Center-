@@ -7,6 +7,7 @@ interface PitchDeckProps {
   logoUrl?: string;
   markUrl?: string;
   onRestart: () => void;
+  onViewBible: () => void;
 }
 
 const Slide = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
@@ -15,7 +16,7 @@ const Slide = ({ children, className = "" }: { children: React.ReactNode, classN
   </section>
 );
 
-export default function PitchDeck({ brand, logoUrl, markUrl, onRestart }: PitchDeckProps) {
+export default function PitchDeck({ brand, logoUrl, markUrl, onRestart, onViewBible }: PitchDeckProps) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -41,31 +42,34 @@ export default function PitchDeck({ brand, logoUrl, markUrl, onRestart }: PitchD
       {/* Slide 0 - Hero */}
       <Slide>
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.19, 1, 0.22, 1] }}
           className="text-center space-y-12 max-w-4xl"
         >
-          <span className="text-[10px] tracking-[0.6em] uppercase text-gold font-mono mb-8 block">Category Frame</span>
-          <h1 className="text-7xl md:text-8xl font-light tracking-tighter leading-none mb-12">
-            Revenue is a <span className="text-gold italic">Learning System.</span> <br />
-            Not a workflow.
+          <span className="text-[10px] tracking-[0.8em] uppercase text-gold font-mono mb-8 block opacity-60">System Diagnosis v1.0</span>
+          <h1 className="text-6xl md:text-8xl font-light tracking-tighter leading-tight mb-12">
+            “We noticed <br />
+            <span className="text-gold italic">something broken.</span>”
           </h1>
+          <p className="text-muted text-xl max-w-2xl mx-auto font-light leading-relaxed">
+            Revenue is a Learning System. <span className="text-white/40">Not a workflow.</span>
+          </p>
           
-          {/* Animated Loop Diagram Placeholder */}
-          <div className="relative w-64 h-64 mx-auto">
+          {/* Animated Loop Diagram */}
+          <div className="relative w-72 h-72 mx-auto mt-16">
             <motion.div 
               animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-              className="absolute inset-0 border border-gold/20 rounded-full border-dashed"
+              transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
+              className="absolute inset-0 border border-gold/10 rounded-full border-dashed"
             />
             <motion.div 
               animate={{ rotate: -360 }}
-              transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
-              className="absolute inset-4 border border-white/5 rounded-full"
+              transition={{ repeat: Infinity, duration: 25, ease: "linear" }}
+              className="absolute inset-8 border border-white/5 rounded-full"
             />
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-4 h-4 bg-gold rounded-full blur-[2px]" />
+              <div className="w-1.5 h-1.5 bg-gold rounded-full shadow-[0_0_15px_rgba(197,160,89,0.5)]" />
             </div>
           </div>
         </motion.div>
@@ -213,19 +217,27 @@ export default function PitchDeck({ brand, logoUrl, markUrl, onRestart }: PitchD
       {/* Slide 5 - The Ask */}
       <Slide className="bg-gold text-obsidian">
         <div className="text-center space-y-12">
-          <span className="text-[10px] tracking-[0.6em] uppercase font-mono font-bold">Conclusion</span>
+          <span className="text-[10px] tracking-[0.8em] uppercase font-mono font-bold opacity-60">Posture</span>
           <h2 className="text-6xl md:text-8xl font-serif leading-none tracking-tighter">
-            We're scaling a <br />
+            An invitation into a <br />
             <span className="italic">working system.</span>
           </h2>
           <div className="pt-12 flex flex-col items-center gap-8">
-             <button 
-              onClick={onRestart}
-              className="px-12 py-6 border border-obsidian rounded-sm text-xs uppercase tracking-[0.3em] font-bold hover:bg-obsidian hover:text-white transition-all"
-             >
-                Restart Synthesis
-             </button>
-             <p className="text-[10px] uppercase tracking-[0.2em] opacity-40">BrandSmith © 2026 // Empire Gold Thesis</p>
+             <div className="flex flex-col md:flex-row gap-4">
+               <button 
+                onClick={onViewBible}
+                className="px-12 py-6 bg-obsidian text-white rounded-sm text-xs uppercase tracking-[0.4em] font-bold hover:brightness-125 transition-all shadow-2xl"
+               >
+                  View Brand Bible
+               </button>
+               <button 
+                onClick={onRestart}
+                className="px-12 py-6 border border-obsidian rounded-sm text-xs uppercase tracking-[0.4em] font-bold hover:bg-obsidian hover:text-white transition-all shadow-2xl shadow-obsidian/20"
+               >
+                  Restart Synthesis
+               </button>
+             </div>
+             <p className="text-[10px] uppercase tracking-[0.3em] font-bold">BrandSmith © 2026 // Diagnostic Authority</p>
           </div>
         </div>
       </Slide>

@@ -36,10 +36,10 @@ export default function Landing({ onGenerate, isLoading, status }: LandingProps)
           </motion.div>
           <h1 className="text-6xl md:text-8xl font-serif tracking-tighter text-white leading-tight">
             The era of <br />
-            <span className="italic text-gold">Intelligent Identity.</span>
+            <span className="italic text-gold">Observed Systems.</span>
           </h1>
           <p className="text-muted text-lg max-w-xl mx-auto leading-relaxed font-light">
-            Distill your mission into a 6-layer visual motherboard. Built on the Obsidian + Empire Gold thesis.
+            Distill your mission into a structural consequence. Built on the Obsidian + Empire Gold thesis.
           </p>
         </div>
 
@@ -47,7 +47,7 @@ export default function Landing({ onGenerate, isLoading, status }: LandingProps)
           <textarea
             value={mission}
             onChange={(e) => setMission(e.target.value)}
-            placeholder="Describe your company's mission..."
+            placeholder="“We noticed something broken...” Describe why your system is an inevitability."
             className="w-full h-48 p-8 rounded-sm bg-[#141414] border border-border focus:border-gold/50 focus:ring-0 text-lg placeholder:text-muted/30 transition-all resize-none shadow-2xl text-canvas"
             disabled={isLoading}
           />

@@ -36,9 +36,10 @@ export async function generateBrandIdentity(mission: string): Promise<BrandIdent
     Mission: "${mission}"
     
     The output should follow a "3-Layer Learning System" philosophy (Identity, Execution, Learning). 
+    The brand voice must be diagnostic, authoritative, and systems-thinking (Avoid "visionary" or "salesy" energy).
     Provide:
-    1. A strategic brand name and tagline.
-    2. A short brand personality statement that fits an "Elegant Dark" aesthetic (Obsidian & Empire Gold).
+    1. A strategic brand name and tagline that sounds like a structural inevitability.
+    2. A brand personality statement that emphasizes pattern recognition, composure, and perspective. Use the tone of an internal architecture briefing.
     3. A 5-color hex palette consistent with high-end dark luxury (Obsidian, Gold, Slate, Bone, Canvas).
     4. Two Google Font suggestions (one for headers, one for body text).
     5. A highly detailed prompt for an AI image generator to create a professional, minimalist primary logo in vector style.
